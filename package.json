@@ -1,0 +1,93 @@
+{
+  "name": "vscode-todo-extension",
+  "displayName": "Todo Extension",
+  "description": "A VSCode extension to manage todo items with right-click context menu",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yutankaifa/vscode-todo-extension"
+  },
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "todoExtension.addTodo",
+        "title": "Add to Todo"
+      },
+      {
+        "command": "todoExtension.showTodos",
+        "title": "Show Todos"
+      },
+      {
+        "command": "todoExtension.deleteTodo",
+        "title": "Delete Todo"
+      },
+      {
+        "command": "todoExtension.editTodo",
+        "title": "Edit Todo"
+      },
+      {
+        "command": "todoExtension.markComplete",
+        "title": "Mark Complete"
+      },
+      {
+        "command": "todoExtension.jumpToCode",
+        "title": "Jump to Code"
+      },
+      {
+        "command": "todoExtension.refreshTodos",
+        "title": "Refresh Todos",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "todoExtension.addTodo",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Todo Extension",
+      "properties": {
+        "todoExtension.maxItems": {
+          "type": "number",
+          "default": 100,
+          "description": "Maximum number of todo items to store"
+        },
+        "todoExtension.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show todo count in status bar"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "typescript": "^4.9.4"
+  }
+}
